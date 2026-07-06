@@ -1,0 +1,385 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;  
+}
+
+/* ===========================
+   DEFAULT BACKGROUND
+=========================== */
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    transition:1s ease;
+    background:linear-gradient(135deg,#4facfe,#00c6fb);   
+}
+
+/* Moving clouds on start page */
+
+.container::before{
+    content:"☁";
+    position:absolute;
+    top:80px;
+    left:-200px;
+    font-size:130px;
+    color:rgba(255,255,255,.4);
+    animation:cloud1 25s linear infinite;
+}
+
+.container::after{
+    content:"☁";
+    position:absolute;
+    top:220px;
+    right:-200px;
+    font-size:100px;
+    color:rgba(255,255,255,.35);
+    animation:cloud2 18s linear infinite;
+}
+
+@keyframes cloud1{
+    from{left:-200px;}
+    to{left:110%;}
+}
+
+@keyframes cloud2{
+    from{right:-200px;}
+    to{right:110%;}
+}
+
+/* ===========================
+   WEATHER CARD
+=========================== */
+
+.weather-box{
+    width:420px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    color:#fff;
+    z-index:100;
+}
+
+.weather-box h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#0077ff;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0056d6;
+}
+
+.weather-card{
+    text-align:center;
+}
+
+.weather-card img{
+    width:110px;
+}
+
+.weather-card h2{
+    margin:10px 0;
+}
+
+.weather-card h1{
+    font-size:55px;
+}
+
+.details{
+    margin-top:20px;
+}
+
+.details p{
+    margin:8px 0;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,.15);
+    text-align:left;
+}
+
+.error{
+    color:#ff4d4d;
+    text-align:center;
+    margin-top:15px;
+}
+
+/* ===========================
+   SUNNY
+=========================== */
+
+.sunny{
+    background:linear-gradient(#4facfe,#fddb92);
+}
+
+.sunny::before{
+    content:"☀";
+    position:absolute;
+    top:50px;
+    right:70px;
+    font-size:150px;
+    animation:rotateSun 20s linear infinite;
+}
+
+.sunny::after{
+    display:none;
+}
+
+@keyframes rotateSun{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* ===========================
+   CLOUDY
+=========================== */
+
+.cloudy{
+    background:linear-gradient(#6d7d8b,#b8c6db);
+}
+
+.cloudy::before{
+    content:"☁ ☁ ☁";
+    position:absolute;
+    top:70px;
+    font-size:120px;
+    color:white;
+    opacity:.7;
+    animation:cloudMove 22s linear infinite;
+}
+
+.cloudy::after{
+    content:"☁ ☁";
+    position:absolute;
+    top:250px;
+    font-size:90px;
+    color:white;
+    opacity:.5;
+    animation:cloudMove2 15s linear infinite;
+}
+
+@keyframes cloudMove{
+    from{left:-300px;}
+    to{left:110%;}
+}
+
+@keyframes cloudMove2{
+    from{right:-250px;}
+    to{right:110%;}
+}
+
+/* ===========================
+   RAIN
+=========================== */
+
+.rainy{
+    background:linear-gradient(#232526,#414345);
+}
+
+.rainy::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(
+    transparent 0px,
+    transparent 8px,
+    rgba(255,255,255,.8) 9px,
+    rgba(255,255,255,.8) 10px);
+    animation:rain .35s linear infinite;
+}
+
+.rainy::after{
+    content:"☁";
+    position:absolute;
+    top:40px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:130px;
+    color:white;
+}
+
+@keyframes rain{
+    from{
+        transform:translateY(-100%);
+    }
+    to{
+        transform:translateY(100%);
+    }
+}
+
+/* ===========================
+   WIND
+=========================== */
+
+.windy{
+    background:linear-gradient(#74ebd5,#9face6);
+}
+
+.windy::before{
+    content:"🍃 🍃 🍃 🍃 🍃 🍃";
+    position:absolute;
+    top:45%;
+    white-space:nowrap;
+    font-size:40px;
+    animation:wind 8s linear infinite;
+}
+
+.windy::after{
+    display:none;
+}
+
+@keyframes wind{
+    from{
+        transform:translateX(-100%);
+    }
+    to{
+        transform:translateX(120%);
+    }
+}
+
+/* ===========================
+   SNOW
+=========================== */
+
+.snowy{
+    background:linear-gradient(#dfe9f3,#ffffff);
+}
+
+.snowy::before{
+    content:"❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄";
+    position:absolute;
+    width:100%;
+    font-size:35px;
+    animation:snow 8s linear infinite;
+}
+
+.snowy::after{
+    display:none;
+}
+
+@keyframes snow{
+    from{
+        transform:translateY(-100%);
+    }
+    to{
+        transform:translateY(100%);
+    }
+}
+
+/* ===========================
+   STORM
+=========================== */
+
+.storm{
+    background:linear-gradient(#141E30,#243B55);
+    animation:flash 2s infinite;
+}
+
+.storm::before{
+    content:"⚡";
+    position:absolute;
+    font-size:120px;
+    left:50%;
+    top:50px;
+    transform:translateX(-50%);
+}
+
+.storm::after{
+    display:none;
+}
+
+@keyframes flash{
+    0%,90%,100%{
+        filter:brightness(1);
+    }
+    95%{
+        filter:brightness(2.8);
+    }
+}
+
+/* ===========================
+   FOG
+=========================== */
+
+.foggy{
+    background:linear-gradient(#757f9a,#d7dde8);
+}
+
+.foggy::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,.3);
+    backdrop-filter:blur(8px);
+}
+
+.foggy::after{
+    display:none;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:500px){
+
+.weather-box{
+    width:95%;
+    padding:20px;
+}
+
+form{
+    flex-direction:column;
+}
+
+button{
+    width:100%;
+}
+
+.weather-card h1{
+    font-size:45px;
+}
+
+.details p{
+    font-size:14px;
+}
+
+}
